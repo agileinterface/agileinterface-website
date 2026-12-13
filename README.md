@@ -59,7 +59,7 @@ All of these are currently in development for Android.
 - **Qibla Compass & Quran.** Find the Qibla from anywhere, get accurate prayer times with adhan, follow the Hijri calendar and read the Quran, with recitation practice that highlights each word you read correctly or wrongly.
 - **Translator.** The translator that teaches you. Translate text, voice and camera input, then keep what you learn with phrases, favorites and history.
 - **AI Phone Doctor.** An AI assistant that checks your phone's health, explains what is wrong in plain language and suggests how to fix it.
-- **Charging Animation.** Turn every charge into a show with custom charging animations, plus charging stats and battery health tips.
+- **Fitness.** Your pocket workout coach: a daily workout plan, guided routines for every muscle group, quick 5 minute sessions and a weekly goal tracker.
 - **Street View Voice Navigation.** Turn-by-turn voice navigation with live traffic status and street-level views, plus an AI trip planner that builds day-by-day plans you can open on the map.
 
 ## Team

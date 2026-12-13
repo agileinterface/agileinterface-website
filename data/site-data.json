@@ -69,16 +69,16 @@
     {
       "name": "Translator",
       "file": "translator.kt",
-      "description": "The translator that teaches you. Translate text, voice and camera input, then keep what you learn with phrases, favorites and history, so every translation helps you remember.",
+      "description": "The translator that teaches you. Translate text between languages with auto-detect, then turn what you translate into learning: short lessons, flashcard reviews, daily streaks and AI practice packs by topic, plus a conversation mode for real chats. Every translation helps you remember.",
       "status": "in-development",
       "targets": ["android"],
       "icon": "assets/img/products/translator/icon.png",
       "accent": "#0E6B73",
-      "tags": ["text", "voice", "camera", "phrases", "learn"],
+      "tags": ["text translation", "auto-detect", "lessons", "flashcards", "conversation", "ai practice"],
       "screens": [
         { "image": "assets/img/products/translator/screen-1.png", "label": "Translate" },
-        { "image": "assets/img/products/translator/screen-2.png", "label": "Camera translate" },
-        { "image": "assets/img/products/translator/screen-3.png", "label": "Learn" }
+        { "image": "assets/img/products/translator/screen-2.png", "label": "Learn" },
+        { "image": "assets/img/products/translator/screen-3.png", "label": "Welcome" }
       ],
       "links": []
     },
@@ -99,18 +99,18 @@
       "links": []
     },
     {
-      "name": "Charging Animation",
-      "file": "charging_animation.kt",
-      "description": "Turn every charge into a show with custom charging animations, plus charging stats and battery health tips.",
+      "name": "Fitness",
+      "file": "fitness.kt",
+      "description": "Your pocket workout coach. Get a daily workout plan, follow guided routines for full body, upper body, lower body and abs & core, and track your weekly goal as you go. No gym needed: short on time? Pick a 5 minute session.",
       "status": "in-development",
       "targets": ["android"],
-      "icon": "assets/img/products/charging-animation/icon.png",
-      "accent": "#00F0A8",
-      "tags": ["animations", "charging stats", "battery tips"],
+      "icon": "assets/img/products/fitness/icon.png",
+      "accent": "#C4420A",
+      "tags": ["workout plans", "weekly goal", "progress", "dumbbells", "5 min workouts"],
       "screens": [
-        { "image": "assets/img/products/charging-animation/screen-1.png", "label": "Animations" },
-        { "image": "assets/img/products/charging-animation/screen-2.png", "label": "Charging preview" },
-        { "image": "assets/img/products/charging-animation/screen-3.png", "label": "Charging stats" }
+        { "image": "assets/img/products/fitness/screen-1.png", "label": "Today" },
+        { "image": "assets/img/products/fitness/screen-2.png", "label": "Profile" },
+        { "image": "assets/img/products/fitness/screen-3.png", "label": "Welcome" }
       ],
       "links": []
     },
