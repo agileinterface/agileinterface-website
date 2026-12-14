@@ -6,7 +6,7 @@
     "legalName": "Agile Interface (Private) Limited",
     "registrationNo": "0361043",
     "address": "Rawalpindi, Pakistan",
-    "email": "contact@agileinterface.com",
+    "email": "developer@agileinterface.com",
     "location": "Rawalpindi, Pakistan"
   },
 
@@ -46,7 +46,7 @@
     { "command": "cat mission.txt", "output": ["Build products we would want to use ourselves.", "Write them once in Kotlin. Ship them to every screen.", "Keep improving them long after launch."] },
     { "command": "ls services", "output": ["multiplatform-apps/   web-products/", "ui-ux-design/        launch-and-growth/"] },
     { "command": "cat stack.txt", "output": ["kotlin", "compose multiplatform", "android · ios · desktop · web"] },
-    { "command": "contact", "output": ["email:    contact@agileinterface.com", "location: Rawalpindi, Pakistan"] }
+    { "command": "contact", "output": ["email:    developer@agileinterface.com", "location: Rawalpindi, Pakistan"] }
   ],
 
   "products": [
@@ -83,18 +83,18 @@
       "links": []
     },
     {
-      "name": "AI Phone Doctor",
-      "file": "ai_phone_doctor.kt",
-      "description": "An AI assistant that checks your phone's health, explains what is wrong in plain language and suggests how to fix it.",
+      "name": "Cleanova",
+      "file": "cleanova.kt",
+      "description": "Clean phone, more space. See what is using your storage, scan for junk with one tap and clear duplicate files, large files, screenshots and old downloads. AI Scan finds similar and blurry photos, and a weekly report shows how much you cleaned.",
       "status": "in-development",
       "targets": ["android"],
-      "icon": "assets/img/products/ai-phone-doctor/icon.png",
-      "accent": "#3DDC97",
-      "tags": ["health scan", "battery", "storage", "ai fixes"],
+      "icon": "assets/img/products/cleanova/icon.png",
+      "accent": "#3B6CF5",
+      "tags": ["junk cleaner", "storage", "duplicate files", "large files", "ai scan", "weekly report"],
       "screens": [
-        { "image": "assets/img/products/ai-phone-doctor/screen-1.png", "label": "Health score" },
-        { "image": "assets/img/products/ai-phone-doctor/screen-2.png", "label": "Scan results" },
-        { "image": "assets/img/products/ai-phone-doctor/screen-3.png", "label": "Ask the doctor" }
+        { "image": "assets/img/products/cleanova/screen-1.png", "label": "Dashboard" },
+        { "image": "assets/img/products/cleanova/screen-2.png", "label": "Settings" },
+        { "image": "assets/img/products/cleanova/screen-3.png", "label": "Welcome" }
       ],
       "links": []
     },
