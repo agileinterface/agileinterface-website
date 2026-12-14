@@ -19,10 +19,40 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Agile Interface",
-    "alternateName": ["Agile Interface (Private) Limited", "AgileInterface"],
-    "url": "https://agileinterface.com/"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://agileinterface.com/#website",
+        "name": "Agile Interface",
+        "alternateName": ["Agile Interface (Private) Limited", "AgileInterface"],
+        "url": "https://agileinterface.com/",
+        "publisher": { "@id": "https://agileinterface.com/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://agileinterface.com/#organization",
+        "name": "Agile Interface",
+        "legalName": "Agile Interface (Private) Limited",
+        "url": "https://agileinterface.com/",
+        "logo": "https://agileinterface.com/assets/img/logo/agile-interface-horizontal-color.svg",
+        "description": "Product-first software house building Android, iOS, desktop and web apps from one Kotlin Multiplatform codebase.",
+        "email": "developer@agileinterface.com",
+        "foundingLocation": { "@type": "Place", "name": "Rawalpindi, Pakistan" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rawalpindi",
+          "addressCountry": "PK"
+        },
+        "founder": [
+          { "@type": "Person", "name": "Muhammad Hasnain", "jobTitle": "Kotlin Multiplatform Developer" },
+          { "@type": "Person", "name": "Syed Turab Haider", "jobTitle": "Kotlin Multiplatform Developer" },
+          { "@type": "Person", "name": "Muhammad Danyal", "jobTitle": "ASO Expert Marketing" }
+        ],
+        "sameAs": [
+          "https://github.com/agileinterface-pvt-ltd"
+        ]
+      }
+    ]
   }
   </script>
 
