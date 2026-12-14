@@ -151,6 +151,8 @@
       { "label": "App Privacy Policies", "url": "/privacy#apps" },
       { "label": "Account & data deletion", "url": "/privacy#deletion" }
     ],
-    "social": []
+    "social": [
+      { "label": "GitHub", "url": "https://github.com/agileinterface-pvt-ltd" }
+    ]
   }
 }
