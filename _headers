@@ -20,11 +20,15 @@ https://:project.pages.dev/*
 /data/*
   Cache-Control: public, max-age=0, must-revalidate
 
-# CSS / JS / images / icons: cache for a day
+# CSS / JS: always ask the server whether the file changed (a cheap "not modified" when it
+# didn't), so a new design never shows with yesterday's styles or scripts. The pages also link
+# them with ?v=<date>; bump that date in the HTML and the JS imports when you release.
 /assets/css/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /assets/js/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Images / icons: cache for a day
 /assets/img/*
   Cache-Control: public, max-age=86400
 /assets/favicon/*

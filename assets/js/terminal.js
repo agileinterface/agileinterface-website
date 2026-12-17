@@ -1,7 +1,7 @@
 // terminal.js — the interactive "Get to know us" terminal.
 // Commands and their output come from site-data.json → "terminal".
 // Clicking a command types it out, then types its output, fast: the whole thing takes under a second.
-import { esc } from './render.js';
+import { esc } from './render.js?v=20261217';
 
 const CMD_MS_PER_CHAR = 55;     // the command is typed like a person at a keyboard
 const OUT_MS_PER_CHAR = 16;     // the answer types faster, but you still see every letter
