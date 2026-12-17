@@ -86,6 +86,39 @@
       },
       "additionalProperties": false
     },
+    "services": {
+      "type": "array",
+      "description": "Cards in the \"What we do\" section.",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "icon": {
+            "type": "string",
+            "enum": [
+              "devices",
+              "web",
+              "design",
+              "growth",
+              "android",
+              "ios",
+              "desktop"
+            ],
+            "description": "Icon shown on the card."
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "ticker": {
       "type": "object",
       "properties": {
@@ -313,6 +346,14 @@
           },
           "github": {
             "type": "string"
+          },
+          "photo": {
+            "type": "string",
+            "description": "Founder photo, e.g. assets/img/team/hasnain.webp (square, at least 400×400). Leave empty to show initials."
+          },
+          "bio": {
+            "type": "string",
+            "description": "Optional one-line bio shown under the role."
           }
         },
         "additionalProperties": false

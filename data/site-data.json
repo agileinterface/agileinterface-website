@@ -14,6 +14,13 @@
     "tagline": "We build Android, iOS, desktop and web apps — from one Kotlin codebase."
   },
 
+  "services": [
+    { "icon": "devices", "title": "Multiplatform apps", "text": "Android, iOS and desktop apps from one shared Kotlin codebase." },
+    { "icon": "web", "title": "Web products", "text": "Web apps and sites built on the same shared core." },
+    { "icon": "design", "title": "UI/UX design", "text": "Flows and screens you can click through before we write any code." },
+    { "icon": "growth", "title": "Launch & growth", "text": "Store launch, ASO, analytics and updates long after release." }
+  ],
+
   "ticker": {
     "words": ["kotlin", "compose-multiplatform", "android", "ios", "desktop", "web"],
     "symbols": ["{ }", "=>", "?.", "::", "</>", "@"],
@@ -129,9 +136,9 @@
   ],
 
   "team": [
-    { "name": "Muhammad Hasnain", "role": "Kotlin Multiplatform", "linkedin": "", "github": "https://github.com/naine-dev" },
-    { "name": "Syed Turab Haider", "role": "Kotlin Multiplatform", "linkedin": "https://www.linkedin.com/in/syed-turaab-haider-kazmi-93440228a", "github": "https://github.com/kazmi-dev" },
-    { "name": "Muhammad Danyal", "role": "ASO Expert Marketing", "linkedin": "", "github": "" }
+    { "name": "Muhammad Hasnain", "role": "Kotlin Multiplatform Developer", "photo": "", "bio": "", "linkedin": "", "github": "https://github.com/naine-dev" },
+    { "name": "Syed Turab Haider", "role": "Kotlin Multiplatform Developer", "photo": "", "bio": "", "linkedin": "https://www.linkedin.com/in/syed-turaab-haider-kazmi-93440228a", "github": "https://github.com/kazmi-dev" },
+    { "name": "Muhammad Danyal", "role": "ASO Expert Marketing", "photo": "", "bio": "", "linkedin": "", "github": "" }
   ],
 
   "contact": {
