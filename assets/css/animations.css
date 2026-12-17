@@ -1,79 +1,148 @@
 /* ==========================================================================
-   animations.css — every moving thing. All motion is switched off for
-   visitors who enable "reduce motion" in their OS (bottom of this file).
+   animations.css — every moving thing.
+   • <html class="js boot">    every page load → the hero plays its power-on sequence
+   • <html class="js booted">  reduced motion, or after the intro → hero starts powered on
+   • no .js class (JavaScript off) → everything is simply visible
+   All motion is switched off for visitors who enable "reduce motion" (bottom of this file).
    ========================================================================== */
 
-/* background */
-.bg__spot { animation: roam 22s ease-in-out infinite; }
-.bg__orb--1, .bg__orb--3 { animation: drift1 20s ease-in-out infinite; }
-.bg__orb--2 { animation: drift2 26s ease-in-out infinite; }
-.pulse { stroke-dasharray: 70 930; stroke-dashoffset: 1000; animation: dash 6s linear infinite; }
-.pulse--2 { animation-delay: -1.5s; animation-duration: 7s; }
-.pulse--3 { animation-delay: -3s; animation-duration: 5.5s; }
-.pulse--4 { animation-delay: -4.2s; animation-duration: 8s; }
-.pulse--5 { animation-delay: -2.4s; }
-.glass::after { animation: sweep 9s ease-in-out infinite; }
+/* ---------- Hero power-on sequence (≈ 3 s, every page load) ---------- */
+/* 0.0–1.2 s  traces draw from the edges into the chip (hero.js sets --d per trace)
+   1.15 s     the chip powers on
+   1.35 s     the logo peak draws, cursor pops at 2.2 s
+   1.5 s      eyebrow; 1.6 s title letters rise one by one; then legal line, tagline, buttons, pins */
+.boot .board .tr:not(.pulse-path) { stroke-dasharray: 1 1; stroke-dashoffset: -1; animation: trace-draw .95s cubic-bezier(.5, 0, .2, 1) var(--d, 0s) forwards; }
+.boot .board .via, .boot .board .pad { opacity: 0; animation: pop .3s ease calc(var(--d, 0s) + .8s) forwards; }
+.boot .board__grid { opacity: 0; animation: pop 1.2s ease .1s forwards; }
+.boot .b-chip { opacity: .25; filter: saturate(0) brightness(.6); animation: chip-on 1s cubic-bezier(.2, .7, .2, 1) 1.1s forwards; }
+.boot .b-in { opacity: 0; animation: rise .9s var(--ease-out) var(--t, 0s) forwards; }
+/* title: hero.js types it letter by letter (adds .on to each letter) with a caret */
+.boot .hero__title .ch:not(.on) { visibility: hidden; }
+/* until hero.js has split the title into letters, show nothing (no flash of the full name before
+   the typing starts); if the script never runs, the title still appears after 3.5 s */
+.boot .hero__title:not([data-done]) { visibility: hidden; animation: show-late 0s linear 3.5s forwards; }
+@keyframes show-late { to { visibility: visible; } }
+.hero__caret.blink { animation: blink 1.05s steps(1) infinite; }
 
-/* logo: peak draws itself, then the cursor appears and blinks */
-.logo-draw { stroke-dasharray: 153; stroke-dashoffset: 153; animation: draw 1.6s cubic-bezier(.6, 0, .2, 1) .3s forwards; }
-.logo-cursor { opacity: 0; animation: pop .25s ease 1.9s forwards, blink 1.1s steps(1) 2.4s infinite; }
+.logo-draw { stroke-dasharray: 153; stroke-dashoffset: 153; animation: draw 1.3s cubic-bezier(.6, 0, .2, 1) 1.35s forwards; }
+.logo-cursor { opacity: 0; animation: pop .25s ease 2.2s forwards, blink 1.1s steps(1) 2.7s infinite; }
+.booted .logo-draw { stroke-dashoffset: 0; animation: none; }
+.booted .logo-cursor { opacity: 1; animation: blink 1.1s steps(1) .6s infinite; }
+html:not(.js) .logo-draw { stroke-dashoffset: 0; animation: none; }
+html:not(.js) .logo-cursor { opacity: 1; animation: none; }
 
+/* idle life */
+.chip { animation: chip-breathe 5s ease-in-out 3s infinite; }
+.chip__ring { animation: spin-ring 6s linear infinite; }
+.boot .chip__ring { opacity: 0; animation: pop .6s ease 1.3s forwards, spin-ring 6s linear infinite; }
+.boot .b-chip { animation: chip-on 1s cubic-bezier(.2, .7, .2, 1) 1.1s forwards, chip-breathe 5s ease-in-out 3s infinite; }
+.scroll-cue__mouse span { animation: wheel 1.8s ease-in-out infinite; }
+.hero__pins i { animation: blink-soft 2.4s ease-in-out infinite; }
+.hero__pins li:nth-child(2) i { animation-delay: .6s; }
+.hero__pins li:nth-child(3) i { animation-delay: 1.2s; }
+.hero__pins li:nth-child(4) i { animation-delay: 1.8s; }
+
+/* hero content drifts up and fades as you scroll past (where the browser supports scroll timelines) */
+@supports (animation-timeline: scroll()) {
+  .hero__inner { animation: hero-out linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+}
+
+/* a menu click hides a section's content instantly before replaying it (effects.js) */
+.is-resetting, .is-resetting * { transition: none !important; }
+
+/* ---------- Scroll reveals (effects.js adds .is-in; data-stagger sets --delay) ---------- */
+.js [data-reveal] {
+  opacity: 0; transform: translateY(34px);
+  transition: opacity .9s var(--ease) var(--delay, 0s), transform 1.1s var(--ease-out) var(--delay, 0s), filter .9s var(--ease) var(--delay, 0s);
+}
+.js [data-reveal="right"] { transform: translateX(48px); }
+.js [data-reveal="left"]  { transform: translateX(-48px); }
+.js [data-reveal="scale"] { transform: translateY(30px) scale(.94); }
+.js [data-reveal="blur"]  { filter: blur(10px); }
+.js [data-reveal="none"]  { opacity: 1; transform: none; transition: none; }
+.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+
+/* cards keep their own hover tilt after the reveal is done */
+.js [data-reveal].is-done { transition: border-color .4s var(--ease), box-shadow .4s var(--ease), transform .5s var(--ease-out); }
+
+/* process: the line grows, each step lights up as the pulse reaches it */
+.process.is-in .step__link span { transform: none; transition: transform .45s cubic-bezier(.65, 0, .35, 1) calc(.75s + var(--i) * .5s); }
+.process.is-in .step__node { animation: node-on .6s var(--ease) calc(.35s + var(--i) * .5s) forwards; }
+.js .process .step { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease) calc(.2s + var(--i) * .5s), transform .9s var(--ease-out) calc(.2s + var(--i) * .5s); }
+.js .process.is-in .step { opacity: 1; transform: none; }
+
+/* contact: the board wakes up — traces draw in from the edges, the connection points light up,
+   then light pulses keep running along the traces into them */
+.contact.is-in .contact__traces path { animation: trace-in 1.1s cubic-bezier(.5, 0, .2, 1) calc(.2s + var(--k) * 90ms) forwards; }
+.contact.is-in .contact__vias circle { animation: via-on .5s ease calc(1.1s + var(--k) * 90ms) forwards; }
+.contact.is-in .contact__pulses path { opacity: .9; animation: pulse-run 3.4s cubic-bezier(.4, 0, .2, 1) calc(1.6s + var(--k) * .7s) infinite; }
+
+/* founder photo ring slowly turns */
+.founder__photo { animation: spin-ring 8s linear infinite; }
+
+/* ---------- Small effects ---------- */
 .blink { animation: blink 1.1s steps(1) infinite; }
-.bob { animation: bob 2.2s ease-in-out infinite; }
-.node-ping { animation: ping 2.8s ease-out infinite; }
-.steps__flow { animation: flow 4s linear infinite; }
-.ticker__row { animation: marquee 42s linear infinite; }
-.ticker__row--alt { animation: marquee 48s linear infinite reverse; }
-
-/* page-load entrance */
-.rise { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
-.d1 { animation-delay: .25s; } .d2 { animation-delay: .45s; } .d3 { animation-delay: .7s; }
+.glass::after { animation: sweep 9s ease-in-out infinite; }
+.ticker__row { animation: marquee 46s linear infinite; }
+.ticker__row--alt { animation: marquee 54s linear infinite reverse; }
+.line-in { animation: rise .45s var(--ease) both; }
+.icon-btn svg { animation: spin .5s var(--ease) both; }
+.rail__fill { transition: transform .15s linear; }
 
 /* typing code — starts when effects.js adds .is-typing to the editor */
 .type { display: inline-block; overflow: hidden; white-space: pre; width: 0; vertical-align: bottom; }
-/* jump-start: the last character is drawn at the start of the final step, so a
-   tiny floating-point timing error can never leave the line one character short */
 .is-typing .type { animation: type var(--d) steps(var(--n), jump-start) var(--w) forwards; }
 .later { opacity: 0; }
-.is-typing .later { animation: rise .6s cubic-bezier(.2, .7, .2, 1) var(--w) forwards; }
+.is-typing .later { animation: rise .6s var(--ease) var(--w) forwards; }
+html:not(.js) .type { width: auto; }
+html:not(.js) .later { opacity: 1; }
 
-/* scroll reveal: CSS scroll-timeline where supported, JS fallback adds .is-visible */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
-.reveal.is-visible { opacity: 1; transform: none; }
-@supports (animation-timeline: view()) {
-  .reveal { opacity: 1; transform: none; transition: none; animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+/* Smooth colour fade only while the theme is switching (added by theme.js) */
+
+/* ---------- Keyframes ---------- */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes spin-ring { to { --spin: 360deg; } }
+@keyframes trace-draw { to { stroke-dashoffset: 0; } }
+@keyframes trace-in { to { stroke-dashoffset: 0; } }
+@keyframes via-on { to { opacity: 1; stroke: var(--accent); fill: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); } }
+@keyframes pulse-run { 0% { stroke-dashoffset: .1; } 55%, 100% { stroke-dashoffset: -1; } }
+@keyframes chip-on {
+  0% { opacity: .25; filter: saturate(0) brightness(.6); }
+  35% { opacity: 1; filter: saturate(1.4) brightness(1.6); }
+  100% { opacity: 1; filter: none; }
 }
-
-/* terminal output line + theme icon */
-.line-in { animation: rise .45s cubic-bezier(.2, .7, .2, 1) both; }
-.icon-btn svg { animation: spin .5s cubic-bezier(.2, .7, .2, 1) both; }
-
-@keyframes type { to { width: calc(var(--n) * 1ch); } }
-@keyframes roam {
-  0%, 100% { -webkit-mask-position: 50% 22%; mask-position: 50% 22%; }
-  25% { -webkit-mask-position: 88% 8%; mask-position: 88% 8%; }
-  50% { -webkit-mask-position: 66% 84%; mask-position: 66% 84%; }
-  75% { -webkit-mask-position: 12% 62%; mask-position: 12% 62%; }
+@keyframes chip-breathe {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(61, 107, 255, .08), 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 70px -10px rgba(61, 107, 255, .55); }
+  50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(61, 107, 255, .2), 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 100px 0 rgba(61, 107, 255, .7); }
 }
-@keyframes dash { to { stroke-dashoffset: 0; } }
-@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(61, 107, 255, .6); } 70%, 100% { box-shadow: 0 0 0 12px rgba(61, 107, 255, 0); } }
-@keyframes drift1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(100px, 60px) scale(1.12); } }
-@keyframes drift2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-90px, 80px) scale(.92); } }
+@keyframes letter-in { to { opacity: 1; transform: none; filter: none; } }
+@keyframes node-on {
+  0% { border-color: var(--line-2); }
+  50% { box-shadow: 0 0 0 10px rgba(61, 107, 255, .18), 0 0 30px var(--accent); }
+  100% { color: var(--fg); border-color: var(--accent); background: var(--chip-strong); box-shadow: 0 0 0 5px rgba(61, 107, 255, .12), 0 0 18px -2px var(--accent); }
+}
+@keyframes hero-out { to { opacity: .1; transform: translateY(-70px) scale(.97); } }
+@keyframes wheel { 0% { opacity: 0; transform: translateY(-3px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
+@keyframes blink-soft { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes pop { to { opacity: 1; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-@keyframes flow { 0% { background-position: -30% 0; } 100% { background-position: 130% 0; } }
 @keyframes spin { from { opacity: 0; transform: rotate(-90deg) scale(.6); } to { opacity: 1; transform: none; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes sweep { 0% { background-position: 150% 0; } 55%, 100% { background-position: -60% 0; } }
+@keyframes type { to { width: calc(var(--n) * 1ch); } }
 
 /* ---------- respect "reduce motion" ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .type { width: auto; }
-  .later, .logo-cursor, .reveal { opacity: 1; transform: none; }
+  .later, .logo-cursor, .ln, .js [data-reveal], .js .process .step { opacity: 1 !important; transform: none !important; filter: none !important; }
   .logo-draw { stroke-dashoffset: 0; }
-  .pulse { stroke-dasharray: none; opacity: .35; }
+  .step__link span { transform: none !important; }
+  .step__node { color: var(--fg); border-color: var(--accent); }
+  .contact__traces path { stroke-dashoffset: 0; }
+  .contact__vias circle { opacity: 1; stroke: var(--accent); }
+  .contact__pulses path { display: none; }
+  .apps:not(.is-in) .phone[data-pos="c"], .apps__panel[data-state="active"] .phone[data-pos="c"] { opacity: 1; transform: none; }
 }

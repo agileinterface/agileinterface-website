@@ -57,8 +57,8 @@ We use **Kotlin Multiplatform** and **Compose Multiplatform**, so a product is w
 All of these are currently in development for Android.
 
 - **Qibla Compass & Quran.** Find the Qibla from anywhere, get accurate prayer times with adhan, follow the Hijri calendar and read the Quran, with recitation practice that highlights each word you read correctly or wrongly.
-- **Translator.** The translator that teaches you. Translate text, voice and camera input, then keep what you learn with phrases, favorites and history.
-- **AI Phone Doctor.** An AI assistant that checks your phone's health, explains what is wrong in plain language and suggests how to fix it.
+- **Translator.** The translator that teaches you. Translate text between languages with auto-detect, then turn what you translate into learning: short lessons, flashcard reviews, daily streaks and AI practice packs by topic, plus a conversation mode for real chats.
+- **Cleanova.** Clean phone, more space. See what is using your storage, scan for junk with one tap and clear duplicate files, large files, screenshots and old downloads. AI Scan finds similar and blurry photos, and a weekly report shows how much you cleaned.
 - **Fitness.** Your pocket workout coach: a daily workout plan, guided routines for every muscle group, quick 5 minute sessions and a weekly goal tracker.
 - **Street View Voice Navigation.** Turn-by-turn voice navigation with live traffic status and street-level views, plus an AI trip planner that builds day-by-day plans you can open on the map.
 

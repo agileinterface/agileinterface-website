@@ -4,6 +4,8 @@ import { initTheme, refreshThemeUI } from './theme.js';
 import { initTerminal } from './terminal.js';
 import { initEffects } from './effects.js';
 import { initShowcase } from './showcase.js';
+import { initHero } from './hero.js';
+import * as sound from './sound.js';
 
 // Root-absolute so it works from any page URL (/, /privacy, /terms)
 const DATA_URL = '/data/site-data.json';
@@ -17,11 +19,13 @@ async function loadData() {
 
 async function main() {
   initTheme(); // the theme button works even if the content fails to load
+  try { sound.initSound(); } catch (err) { console.error('[agile-interface] Sound failed:', err); }
+  try { initHero({ onKey: sound.type }); } catch (err) { console.error('[agile-interface] Hero failed:', err); }
 
   try {
     const data = await loadData();
     renderAll(data);
-    if (Array.isArray(data.terminal)) initTerminal(data.terminal, data.company || {});
+    if (Array.isArray(data.terminal)) initTerminal(data.terminal, data.company || {}, { onKey: sound.type });
   } catch (err) {
     console.error('[agile-interface] Content failed to load:', err);
     if (location.protocol === 'file:') {
@@ -31,7 +35,7 @@ async function main() {
 
   try { initShowcase(); } catch (err) { console.error('[agile-interface] Products showcase failed:', err); }
   refreshThemeUI(); // update the footer "theme:" label now that the footer exists
-  initEffects();    // run after rendering so new .reveal elements are animated too
+  initEffects({ onLight: sound.light }); // run after rendering so new .reveal elements are animated too
 }
 
 main();

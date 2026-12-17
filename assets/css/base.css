@@ -84,3 +84,13 @@ p { margin: 0; }
 .theme-anim *::after {
   transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease, stroke .45s ease !important;
 }
+
+/* Text that is part of the design (titles, labels, buttons, menus) can't be selected, so a
+   double-click doesn't paint it blue. The mouse stays an arrow over all text (links and buttons
+   still show the hand). Paragraphs, the email address etc. can still be selected and copied. */
+html { cursor: default; }
+.hero__title, .hero__eyebrow, .hero__legal, .hero__pins, .nav, .btn, .icon-btn,
+.sec-head__index, .sec-head__title, .contact__title, .apps__picker, .apps__name, .apps__status,
+.deck, .cmd, .terminal__cmds, .window__bar, .statusbar, .build-bar, .step__node, .founder__name,
+.founder__role, .scroll-cue, .chip { -webkit-user-select: none; user-select: none; }
+::selection { background: rgba(61, 107, 255, .22); color: inherit; }
