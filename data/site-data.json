@@ -56,13 +56,13 @@
       "description": "Find the Qibla from anywhere, get accurate prayer times with adhan, follow the Hijri calendar and read the Quran, with recitation practice that highlights each word you read correctly or wrongly.",
       "status": "in-development",
       "targets": ["android"],
-      "icon": "assets/img/products/qibla-compass-quran/icon.png",
+      "icon": "assets/img/products/qibla-compass-quran/icon.webp",
       "accent": "#D9B35A",
       "tags": ["qibla", "prayer times", "quran", "hijri calendar", "recitation"],
       "screens": [
-        { "image": "assets/img/products/qibla-compass-quran/screen-1.png", "label": "Qibla compass" },
-        { "image": "assets/img/products/qibla-compass-quran/screen-2.png", "label": "Prayer times" },
-        { "image": "assets/img/products/qibla-compass-quran/screen-3.png", "label": "Quran & recitation" }
+        { "image": "assets/img/products/qibla-compass-quran/screen-1.webp", "label": "Qibla compass" },
+        { "image": "assets/img/products/qibla-compass-quran/screen-2.webp", "label": "Prayer times" },
+        { "image": "assets/img/products/qibla-compass-quran/screen-3.webp", "label": "Quran & recitation" }
       ],
       "links": []
     },
@@ -72,13 +72,13 @@
       "description": "The translator that teaches you. Translate text between languages with auto-detect, then turn what you translate into learning: short lessons, flashcard reviews, daily streaks and AI practice packs by topic, plus a conversation mode for real chats. Every translation helps you remember.",
       "status": "in-development",
       "targets": ["android"],
-      "icon": "assets/img/products/translator/icon.png",
+      "icon": "assets/img/products/translator/icon.webp",
       "accent": "#0E6B73",
       "tags": ["text translation", "auto-detect", "lessons", "flashcards", "conversation", "ai practice"],
       "screens": [
-        { "image": "assets/img/products/translator/screen-1.png", "label": "Translate" },
-        { "image": "assets/img/products/translator/screen-2.png", "label": "Learn" },
-        { "image": "assets/img/products/translator/screen-3.png", "label": "Welcome" }
+        { "image": "assets/img/products/translator/screen-1.webp", "label": "Translate" },
+        { "image": "assets/img/products/translator/screen-2.webp", "label": "Learn" },
+        { "image": "assets/img/products/translator/screen-3.webp", "label": "Welcome" }
       ],
       "links": []
     },
@@ -88,13 +88,13 @@
       "description": "Clean phone, more space. See what is using your storage, scan for junk with one tap and clear duplicate files, large files, screenshots and old downloads. AI Scan finds similar and blurry photos, and a weekly report shows how much you cleaned.",
       "status": "in-development",
       "targets": ["android"],
-      "icon": "assets/img/products/cleanova/icon.png",
+      "icon": "assets/img/products/cleanova/icon.webp",
       "accent": "#3B6CF5",
       "tags": ["junk cleaner", "storage", "duplicate files", "large files", "ai scan", "weekly report"],
       "screens": [
-        { "image": "assets/img/products/cleanova/screen-1.png", "label": "Dashboard" },
-        { "image": "assets/img/products/cleanova/screen-2.png", "label": "Settings" },
-        { "image": "assets/img/products/cleanova/screen-3.png", "label": "Welcome" }
+        { "image": "assets/img/products/cleanova/screen-1.webp", "label": "Dashboard" },
+        { "image": "assets/img/products/cleanova/screen-2.webp", "label": "Settings" },
+        { "image": "assets/img/products/cleanova/screen-3.webp", "label": "Welcome" }
       ],
       "links": []
     },
@@ -104,13 +104,13 @@
       "description": "Your pocket workout coach. Get a daily workout plan, follow guided routines for full body, upper body, lower body and abs & core, and track your weekly goal as you go. No gym needed: short on time? Pick a 5 minute session.",
       "status": "in-development",
       "targets": ["android"],
-      "icon": "assets/img/products/fitness/icon.png",
+      "icon": "assets/img/products/fitness/icon.webp",
       "accent": "#C4420A",
       "tags": ["workout plans", "weekly goal", "progress", "dumbbells", "5 min workouts"],
       "screens": [
-        { "image": "assets/img/products/fitness/screen-1.png", "label": "Today" },
-        { "image": "assets/img/products/fitness/screen-2.png", "label": "Profile" },
-        { "image": "assets/img/products/fitness/screen-3.png", "label": "Welcome" }
+        { "image": "assets/img/products/fitness/screen-1.webp", "label": "Today" },
+        { "image": "assets/img/products/fitness/screen-2.webp", "label": "Profile" },
+        { "image": "assets/img/products/fitness/screen-3.webp", "label": "Welcome" }
       ],
       "links": []
     },
@@ -120,14 +120,10 @@
       "description": "Turn-by-turn voice navigation with live traffic status and street-level views, plus an AI trip planner that builds day-by-day plans you can open on the map.",
       "status": "in-development",
       "targets": ["android"],
-      "icon": "assets/img/products/street-view-navigation/icon.png",
+      "icon": "",
       "accent": "#4C8DFF",
       "tags": ["voice navigation", "traffic", "street view", "ai trip planner"],
-      "screens": [
-        { "image": "assets/img/products/street-view-navigation/screen-1.png", "label": "Navigation" },
-        { "image": "assets/img/products/street-view-navigation/screen-2.png", "label": "Street view" },
-        { "image": "assets/img/products/street-view-navigation/screen-3.png", "label": "AI trip planner" }
-      ],
+      "screens": [],
       "links": []
     }
   ],
