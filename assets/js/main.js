@@ -1,11 +1,11 @@
 // main.js — entry point. Loads data/site-data.json, renders the page, starts the effects.
-import { renderAll } from './render.js';
-import { initTheme, refreshThemeUI } from './theme.js';
-import { initTerminal } from './terminal.js';
-import { initEffects } from './effects.js';
-import { initShowcase } from './showcase.js';
-import { initHero } from './hero.js';
-import * as sound from './sound.js';
+import { renderAll } from './render.js?v=20261217';
+import { initTheme, refreshThemeUI } from './theme.js?v=20261217';
+import { initTerminal } from './terminal.js?v=20261217';
+import { initEffects } from './effects.js?v=20261217';
+import { initShowcase } from './showcase.js?v=20261217';
+import { initHero } from './hero.js?v=20261217';
+import * as sound from './sound.js?v=20261217';
 
 // Root-absolute so it works from any page URL (/, /privacy, /terms)
 const DATA_URL = '/data/site-data.json';
