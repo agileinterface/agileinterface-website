@@ -137,7 +137,7 @@
 
   "team": [
     { "name": "Muhammad Hasnain", "role": "Kotlin Multiplatform Developer", "photo": "", "bio": "", "linkedin": "", "github": "https://github.com/naine-dev" },
-    { "name": "Syed Turab Haider", "role": "Kotlin Multiplatform Developer", "photo": "", "bio": "", "linkedin": "https://www.linkedin.com/in/syed-turaab-haider-kazmi-93440228a", "github": "https://github.com/kazmi-dev" },
+    { "name": "Syed Turab Haider", "role": "Kotlin Multiplatform Developer", "photo": "assets/img/team/syed-turab-haider.webp", "bio": "", "linkedin": "https://www.linkedin.com/in/syed-turaab-haider-kazmi-93440228a", "github": "https://github.com/kazmi-dev" },
     { "name": "Muhammad Danyal", "role": "ASO Expert Marketing", "photo": "", "bio": "", "linkedin": "", "github": "" }
   ],
 
