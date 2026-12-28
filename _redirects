@@ -7,5 +7,6 @@
 /terms-of-service   /terms              301
 /delete-account     /privacy#deletion   301
 
-# App privacy policies live in folders: send the address without the final slash there too
-/privacy/qibla-quran  /privacy/qibla-quran/  301
+# App privacy policies live at /privacy/<app>/privacy-policy. The folder address goes there too
+/privacy/qibla-quran   /privacy/qibla-quran/privacy-policy  301
+/privacy/qibla-quran/  /privacy/qibla-quran/privacy-policy  301
